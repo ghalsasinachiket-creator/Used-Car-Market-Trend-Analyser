@@ -1,0 +1,20 @@
+{
+  "best_model": "XGBoost",
+  "best_params": {
+    "model__learning_rate": 0.1,
+    "model__max_depth": 6,
+    "model__n_estimators": 200
+  },
+  "numeric_features": [
+    "Present_Price",
+    "Kms_Driven",
+    "Car_Age",
+    "Kms_Per_Year",
+    "Is_First_Owner"
+  ],
+  "categorical_features": [
+    "Fuel_Type",
+    "Seller_Type",
+    "Transmission"
+  ]
+}
