@@ -51,32 +51,32 @@ with tab_trends:
     with col1:
         st.subheader("Price by registration year")
         fig = px.box(df, x="Year", y="Selling_Price", points="outliers")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
     with col2:
         st.subheader("Depreciation curve (price drop vs. age)")
         agg = df.groupby("Car_Age")["Price_Drop_Ratio"].mean().reset_index()
         fig = px.line(agg, x="Car_Age", y="Price_Drop_Ratio", markers=True)
         fig.update_yaxes(tickformat=".0%", title="Avg. value lost vs. new price")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
     col3, col4 = st.columns(2)
     with col3:
         st.subheader("Selling price by fuel type")
         fig = px.violin(df, x="Fuel_Type", y="Selling_Price", box=True, color="Fuel_Type")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
         st.caption("Fuel type differences are statistically significant "
                    "(ANOVA & Kruskal-Wallis p < 0.001 — see src/stats_tests.py).")
     with col4:
         st.subheader("Dealer vs. individual seller pricing")
         fig = px.box(df, x="Seller_Type", y="Selling_Price", color="Transmission")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
     st.subheader("Feature correlation with Selling Price")
     numeric_corr = df.select_dtypes(include="number").corr(numeric_only=True)["Selling_Price"] \
         .drop("Selling_Price").sort_values()
     fig = px.bar(numeric_corr, orientation="h",
                  labels={"value": "Correlation with Selling_Price", "index": "Feature"})
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
 
 with tab_predict:
     st.subheader(f"Predict resale price ({meta['best_model']}, tuned, CV R² ≈ 0.92)")
@@ -126,7 +126,7 @@ with tab_predict:
         fig = px.bar(contrib, orientation="h",
                      title="Why this prediction: SHAP contribution per feature (₹ lakh)",
                      labels={"value": "Impact on predicted price", "index": "Feature"})
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
         st.caption(f"Base value (avg. prediction): ₹{base:.2f} lakh. "
                    "Bars show how each input pushed the prediction up or down from there.")
 
